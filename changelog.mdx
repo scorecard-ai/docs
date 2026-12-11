@@ -7,6 +7,18 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="October 16, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[API]** If you belong to more than one org, an OAuth token or personal API key can pick the org a request acts in with the `X-Scorecard-Org-Id` header. The SDKs take it as the `org_id` client option or the `SCORECARD_ORG_ID` env var. Without the header, requests go to your most recently updated org, as before.
+  - **[API]** New [Who Am I](/api-reference/whoami) endpoint (`GET /v2/whoami`) returns the org, user, and auth type behind your credentials, plus the orgs you can act in.
+  - **[Records]** Markdown outputs have a **Preview** switch that flips between rendered markdown and the raw source.
+  - **[Records]** The **Expected** tab, column, and pane are hidden when a record's expected value is blank.
+  - **[Records]** Clicking a `system:` filter to edit it shows the system's name and its full version list, not a version ID.
+  - **[Attachments]** Numbered and lettered lists in .docx previews now match Word, including when the same file is open twice on a page.
+  - **[Compare]** Long tags in the record picker stay on one line and are clipped from the start, so the end of the tag stays visible.
+</Update>
+
 <Update label="October 9, 2026">
   ### Three-Record Comparisons
 
