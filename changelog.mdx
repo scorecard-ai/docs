@@ -7,6 +7,160 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="December 4, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[Records]** The **Records Analysis** banner on the [Records](/features/records) page and its widget on the project overview have been removed.
+  - **[Records]** The project overview board now starts empty until you add widgets, and **Reset to default** has been removed from **Customize**.
+</Update>
+
+<Update label="November 27, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[API]** A request with a NUL character (`\u0000`) in its path, query, or JSON body now gets a `400` validation error that names the field, instead of a `500`.
+  - **[API]** `500` responses no longer include internal error details. The `details` field is now an empty object.
+  - **[Tracing]** [Trace](/features/tracing) costs now cover about 1,200 more models, including `gpt-6.2-sol`, `gemini-4-neon`, and `qwen4-max`, and use updated per-token prices for existing ones.
+</Update>
+
+<Update label="November 13, 2026">
+  ### Drop files into Truffle
+
+  You can now drop text files into the **Truffle** chat and send them with or without a message, so Truffle can work from your data instead of only what you type. Supported types are CSV, TSV, JSON, JSONL, TXT, MD and YAML, up to 10 MB each and 10 files per message.
+
+  {/* TODO(screenshot): /images/changelog-truffle-attachments-{light,dark}.png — Truffle chat with two file chips (e.g. a CSV and a JSONL) attached above a typed message, before pressing Send */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Truffle]** Truffle now keeps track of the pages and records you open between messages.
+  - **[Truffle]** Answers appear a paragraph at a time instead of token by token.
+  - **[Truffle]** Truffle can read trace spans and record fields of any size. Long fields were previously cut short.
+  - **[Truffle]** Grading a record through Truffle no longer fails with a 400 error.
+  - **[Records]** The record page header now shows the record's tags, and you can add or remove them there.
+  - **[Metrics]** A failed metric create, duplicate or update no longer leaves a half-saved metric behind.
+  - **[API]** Requests with a body that isn't valid JSON now get a `400 VALIDATION_ERROR` instead of a `500`.
+</Update>
+
+<Update label="November 6, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[API]** [Upsert Score](/api-reference/upsert-score) only lets org admins and organization API keys set `userId` to another member. Other callers get a `403`. If you leave out `userId`, the score is saved under your own user instead of `background-job`.
+  - **[Truffle]** When the AI provider is overloaded, Truffle shows a "provider is busy" status after 8 seconds. After 60 seconds it stops and shows **Try again**, and your message is kept.
+  - **[Truffle]** Truffle can read tool results too large to return inline, such as long trace spans, within the same reply.
+  - **[Truffle]** The write approval card no longer jumps around when new calls arrive, and a repeated identical write joins the pending approval so it runs only once.
+  - **[Records]** On a record's **Output** tab, the output and expected values appear in matching panels, and a value that only names a file shows the document itself.
+  - **[Prompts]** The prompt editor header shows **Unsaved changes** after you edit a prompt.
+</Update>
+
+<Update label="October 30, 2026">
+  ### Project status
+
+  Org admins can now mark a [project](/features/projects) as **In progress**, **In review**, or **Completed**. The status shows on the project page and the **Records** page. API clients can read it too, so a pipeline can wait until a project's annotations are final before pulling them. Members see the status but can't change it.
+
+  {/* TODO(screenshot): /images/changelog-project-status-{light,dark}.png — Records page as an admin with the project status menu open next to the "Records (N)" count */}
+
+  Each project in the API now includes `status` and `statusUpdatedAt`, and there are two new endpoints: [Get Project](/api-reference/get-project) and [Update Project](/api-reference/update-project). `statusUpdatedAt` changes only when the status value does.
+
+  ### Bug Fixes and Improvements
+
+  - **[Truffle]** Truffle can assign and unassign records for org members, and answer questions like "what's assigned to me?". Assigning is limited to admins and needs approval in chat, the same as Truffle's other edits.
+</Update>
+
+<Update label="October 23, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[Projects]** The **Create a Project** modal is now one screen instead of a five-step wizard. Its **Start with recommended metrics and a testset** option is on by default and adds three starter metrics, an empty testset and a default prompt. Turn it off to create an empty [project](/features/projects).
+  - **[Traces]** The **Chat** tab is gone from the trace page. Ask Truffle about a trace instead.
+  - **[Traces]** **Thinking** blocks in the conversation view now have a **Preview** switch. Turn it off to read the model's raw output instead of rendered markdown.
+  - **[Records]** The **Scores** tab on a record's trace details lists metrics by name, with numbered metrics in numeric order ("2." before "10.").
+  - **[Records]** The scrollbar no longer covers the **Preview** switch on the **Output** tab.
+  - **[API]** [List Runs](/api-reference/list-runs) no longer times out on projects with tens of thousands of runs.
+</Update>
+
+<Update label="October 16, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[API]** If you belong to more than one org, an OAuth token or personal API key can pick the org a request acts in with the `X-Scorecard-Org-Id` header. The SDKs take it as the `org_id` client option or the `SCORECARD_ORG_ID` env var. Without the header, requests go to your most recently updated org, as before.
+  - **[API]** New Who Am I endpoint (`GET /v2/whoami`) returns the org, user, and auth type behind your credentials, plus the orgs you can act in.
+  - **[Records]** Markdown outputs have a **Preview** switch that flips between rendered markdown and the raw source.
+  - **[Records]** The **Expected** tab, column, and pane are hidden when a record's expected value is blank.
+  - **[Records]** Clicking a `system:` filter to edit it shows the system's name and its full version list, not a version ID.
+  - **[Attachments]** Numbered and lettered lists in .docx previews now match Word, including when the same file is open twice on a page.
+  - **[Compare]** Long tags in the record picker stay on one line and are clipped from the start, so the end of the tag stays visible.
+</Update>
+
+<Update label="October 9, 2026">
+  ### Three-Record Comparisons
+
+  The [Compare](/features/a-b-comparison) page can hold a third record again, so you can judge three models' answers to the same testcase in one pass instead of comparing them in pairs. When exactly three records share a testcase tag, picking one opens all three, and float metrics rank them 1st, 2nd, and 3rd.
+
+  {/* TODO(screenshot): /images/changelog-three-record-compare-{light,dark}.png — Compare page with three record cards side by side for one testcase */}
+
+  ### Set Up Scorecard with Your Coding Agent
+
+  The onboarding page has a new **Use your coding agent** option. It gives you the commands to install the Scorecard skills and a prompt to paste into your agent, so Claude Code or another coding agent can connect your agent to Scorecard for you. The existing integration steps are still available under **Set up manually**.
+
+  {/* TODO(screenshot): /images/changelog-onboarding-coding-agent-{light,dark}.png — Onboarding page "Connect Your Agent" with the "Use your coding agent" option selected, showing the skill install commands and prompt */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Compare]** Per-model metric cells show and save only your own grade. Another grader's pick no longer appears as yours.
+  - **[Records]** Admins see how many of each assignee's records are completed in the **Assigned to** widget on the Overview and [Records](/features/records) pages, for example "980 of 1,204 completed".
+  - **[Records]** The **System** column is now hidden by default. Turn it on from the column picker under **Run Details**.
+  - **[Runs]** An open cell popover on the run details page no longer flashes, resets, or drops an in-progress score edit while the page refreshes.
+  - **[Traces]** The **Conversation** tab shows the answer after the user's message, with its model, for traces from the Vercel AI SDK, CrewAI, and other frameworks that wrap the model call.
+  - **[Traces]** Conversations now render for [traces](/features/tracing) that use the current OpenTelemetry GenAI conventions (`gen_ai.input.messages`, `gen_ai.output.messages`), including tool calls from `execute_tool` spans.
+  - **[Models]** `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol`, and Mistral Large 4 are in the model selector. `claude-sonnet-5-5`, `claude-haiku-5-5`, and `gpt-6.1-sol` are now the suggested picks for their tier.
+</Update>
+
+<Update label="October 2, 2026">
+  ### Reviewer aliases for blind review
+
+  Admins can now set the name reviewers see for each run on the **Compare** page, such as "Model A" or "Draft v2", so runs get readable names without revealing which system produced them. Runs without an alias keep their automatic letter.
+
+  {/* TODO(screenshot): /images/changelog-reviewer-aliases-{light,dark}.png — the Reviewer Aliases dialog on the Compare page with one run renamed (e.g. "Draft v2") and the rest showing their default letters */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Records]** The **Inputs** and **Outputs** cells now show a one-line preview of the content, such as the user's message and the final answer of a trace, instead of the start of the raw JSON.
+  - **[Records]** Conversations traced from Claude Code and the Claude Agent SDK now show the real prompt instead of background calls like title generation.
+  - **[Records]** Tool calls from the Vercel AI SDK and OpenCode now show up in a record's **Conversation** tab.
+  - **[Traces]** The standalone Traces pages have been removed. Old `/projects/:id/traces` links redirect to the project's [Records](/features/records) page, and the **Trace ID** column in a run opens the record's detail page.
+  - **[Compare]** **Status** is now a default column in the Compare record tables.
+  - **[Compare]** Each evaluator's **Completed** / **Pending** status now appears in the grading panel's column headers.
+  - **[Compare]** **End comparison** keeps the **Assigned to Me** filter on.
+  - **[Compare]** The chat button has been removed from the Compare page.
+  - **[Compare]** Reviewer avatars stay round when the **Reviewers** column is narrow.
+  - **[API]** Creating a metric with `POST /projects/{projectId}/metrics` or `PUT /projects/{projectId}/monitors` in an archived project now returns 404.
+</Update>
+
+<Update label="September 25, 2026">
+  ### Customizable project overview
+
+  The [project](/features/projects) overview is now a board of widgets you arrange yourself, so each project opens on the numbers your team checks most. Add the **Volume**, **Assigned to**, and per-metric widgets from the Records page, or the new **Records analysis** widget with AI insights. Reorder and resize them, and scope all of them with one time range picker.
+
+  {/* TODO(screenshot): /images/changelog-project-overview-{light,dark}.png — project overview board with Volume, Records analysis, and a metric widget at different sizes */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Records]** Save the current columns and widgets as the **project default** from the **Actions** menu, or reset your view to it. People opening the project for the first time start with that layout.
+  - **[Records]** Members no longer see grades other reviewers gave on the same record, in the app or through the records API. Admins still see every score.
+  - **[Records]** Admins can add their own grade after an assigned reviewer has graded, using the **Add my score** button in the record panel.
+  - **[Records]** Sections in the record panel start collapsed. Scores and Annotations show their counts in the header, and sections you open stay open as you move between records.
+  - **[Records]** [Metric](/features/metrics) widgets for integer and float metrics show the average score.
+  - **[Records]** The **Volume** widget is removed from the Records overview. An empty overview has quick-add buttons for **Assigned to** and your first two metrics.
+  - **[Tables]** Paginated tables (Records, Runs, Testsets, Analysis, Traces) show the total row count and your position, e.g. `1–10 of 48`.
+  - **[Compare]** The **Compare** page compares exactly two records. Links with three record IDs open the first two.
+  - **[Compare]** Drag the borders between the record cards and the **Expected** column to resize them.
+  - **[Compare]** Each record card shows a **Completed** or **Pending** badge for your own grading on that record.
+  - **[Compare]** After you pick a record, the other slot only lists records that share a tag with it. `model:` tags don't count.
+  - **[Compare]** Tag chips and score badges in the record picker still work as filters on records already in the comparison.
+  - **[Annotations]** Highlighting text shows a small comment icon instead of opening the comment box right away.
+  - **[Metrics]** The 1–5 passing threshold picker has numbered cells, highlights the passing range, and shows a `Pass: 4–5 · Fail: 1–3` legend. It also works with arrow keys.
+  - **[Metrics]** Toasts, dialogs, and pages show metric, metric group, and testset names instead of IDs.
+  - **[Models]** Llama 4 Maverick (`us.meta.llama4-maverick-17b-instruct-v1:0`) now appears in the Bedrock model selector.
+  - **[Projects]** Project links no longer 404 for users who belong to more than 10 organizations.
+</Update>
+
 <Update label="September 21, 2026">
   ### Bug Fixes and Improvements
 
