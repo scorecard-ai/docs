@@ -7,6 +7,27 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="October 2, 2026">
+  ### Reviewer aliases for blind review
+
+  Admins can now set the name reviewers see for each run on the **Compare** page, such as "Model A" or "Draft v2", so runs get readable names without revealing which system produced them. Runs without an alias keep their automatic letter.
+
+  {/* TODO(screenshot): /images/changelog-reviewer-aliases-{light,dark}.png — the Reviewer Aliases dialog on the Compare page with one run renamed (e.g. "Draft v2") and the rest showing their default letters */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Records]** The **Inputs** and **Outputs** cells now show a one-line preview of the content, such as the user's message and the final answer of a trace, instead of the start of the raw JSON.
+  - **[Records]** Conversations traced from Claude Code and the Claude Agent SDK now show the real prompt instead of background calls like title generation.
+  - **[Records]** Tool calls from the Vercel AI SDK and OpenCode now show up in a record's **Conversation** tab.
+  - **[Traces]** The standalone Traces pages have been removed. Old `/projects/:id/traces` links redirect to the project's [Records](/features/records) page, and the **Trace ID** column in a run opens the record's detail page.
+  - **[Compare]** **Status** is now a default column in the Compare record tables.
+  - **[Compare]** Each evaluator's **Completed** / **Pending** status now appears in the grading panel's column headers.
+  - **[Compare]** **End comparison** keeps the **Assigned to Me** filter on.
+  - **[Compare]** The chat button has been removed from the Compare page.
+  - **[Compare]** Reviewer avatars stay round when the **Reviewers** column is narrow.
+  - **[API]** Creating a metric with `POST /projects/{projectId}/metrics` or `PUT /projects/{projectId}/monitors` in an archived project now returns 404.
+</Update>
+
 <Update label="September 25, 2026">
   ### Customizable project overview
 
