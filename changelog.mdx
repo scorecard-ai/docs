@@ -7,6 +7,17 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="October 23, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[Projects]** The **Create a Project** modal is now one screen instead of a five-step wizard. Its **Start with recommended metrics and a testset** option is on by default and adds three starter metrics, an empty testset and a default prompt. Turn it off to create an empty [project](/features/projects).
+  - **[Traces]** The **Chat** tab is gone from the trace page. Ask Truffle about a trace instead.
+  - **[Traces]** **Thinking** blocks in the conversation view now have a **Preview** switch. Turn it off to read the model's raw output instead of rendered markdown.
+  - **[Records]** The **Scores** tab on a record's trace details lists metrics by name, with numbered metrics in numeric order ("2." before "10.").
+  - **[Records]** The scrollbar no longer covers the **Preview** switch on the **Output** tab.
+  - **[API]** [List Runs](/api-reference/list-runs) no longer times out on projects with tens of thousands of runs.
+</Update>
+
 <Update label="October 16, 2026">
   ### Bug Fixes and Improvements
 
