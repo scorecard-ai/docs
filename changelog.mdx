@@ -7,6 +7,30 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="October 9, 2026">
+  ### Three-Record Comparisons
+
+  The [Compare](/features/a-b-comparison) page can hold a third record again, so you can judge three models' answers to the same testcase in one pass instead of comparing them in pairs. When exactly three records share a testcase tag, picking one opens all three, and float metrics rank them 1st, 2nd, and 3rd.
+
+  {/* TODO(screenshot): /images/changelog-three-record-compare-{light,dark}.png — Compare page with three record cards side by side for one testcase */}
+
+  ### Set Up Scorecard with Your Coding Agent
+
+  The onboarding page has a new **Use your coding agent** option. It gives you the commands to install the Scorecard skills and a prompt to paste into your agent, so Claude Code or another coding agent can connect your agent to Scorecard for you. The existing integration steps are still available under **Set up manually**.
+
+  {/* TODO(screenshot): /images/changelog-onboarding-coding-agent-{light,dark}.png — Onboarding page "Connect Your Agent" with the "Use your coding agent" option selected, showing the skill install commands and prompt */}
+
+  ### Bug Fixes and Improvements
+
+  - **[Compare]** Per-model metric cells show and save only your own grade. Another grader's pick no longer appears as yours.
+  - **[Records]** Admins see how many of each assignee's records are completed in the **Assigned to** widget on the Overview and [Records](/features/records) pages, for example "980 of 1,204 completed".
+  - **[Records]** The **System** column is now hidden by default. Turn it on from the column picker under **Run Details**.
+  - **[Runs]** An open cell popover on the run details page no longer flashes, resets, or drops an in-progress score edit while the page refreshes.
+  - **[Traces]** The **Conversation** tab shows the answer after the user's message, with its model, for traces from the Vercel AI SDK, CrewAI, and other frameworks that wrap the model call.
+  - **[Traces]** Conversations now render for [traces](/features/tracing) that use the current OpenTelemetry GenAI conventions (`gen_ai.input.messages`, `gen_ai.output.messages`), including tool calls from `execute_tool` spans.
+  - **[Models]** `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol`, and Mistral Large 4 are in the model selector. `claude-sonnet-5-5`, `claude-haiku-5-5`, and `gpt-6.1-sol` are now the suggested picks for their tier.
+</Update>
+
 <Update label="October 2, 2026">
   ### Reviewer aliases for blind review
 
