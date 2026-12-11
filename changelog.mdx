@@ -7,6 +7,14 @@ mode: "center"
 
 import { DarkLightImage } from "/snippets/dark-light-image.jsx";
 
+<Update label="November 27, 2026">
+  ### Bug Fixes and Improvements
+
+  - **[API]** A request with a NUL character (`\u0000`) in its path, query, or JSON body now gets a `400` validation error that names the field, instead of a `500`.
+  - **[API]** `500` responses no longer include internal error details. The `details` field is now an empty object.
+  - **[Tracing]** [Trace](/features/tracing) costs now cover about 1,200 more models, including `gpt-6.2-sol`, `gemini-4-neon`, and `qwen4-max`, and use updated per-token prices for existing ones.
+</Update>
+
 <Update label="November 13, 2026">
   ### Drop files into Truffle
 
